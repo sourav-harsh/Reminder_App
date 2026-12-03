@@ -1,15 +1,17 @@
 package com.reminderapp.dto;
 
-import com.reminderapp.entity.Channel;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.PastOrPresent;
-import jakarta.validation.constraints.Size;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Map;
 import java.util.Set;
+
+import com.reminderapp.entity.Channel;
+
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 public record CreateReminderRequest(
         @NotBlank(message = "Title is required.")
@@ -19,7 +21,7 @@ public record CreateReminderRequest(
         Map<String, Object> metadata,
 
         @NotNull(message = "Reminder date is required.")
-        @PastOrPresent(message = "Reminder date cannot be in the past.")
+        @FutureOrPresent (message = "Reminder date cannot be in the past.")
         LocalDate reminderDate,
 
         @NotNull(message = "Reminder time is required.")

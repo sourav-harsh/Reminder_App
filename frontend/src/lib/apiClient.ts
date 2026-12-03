@@ -9,7 +9,7 @@ import type {
 } from '../types';
 import { getItem, setItem } from './storage';
 
-export const DEFAULT_BASE_URL = 'http://localhost:8080/api/v1';
+export const DEFAULT_BASE_URL = 'https://reminder-app-ar7w.onrender.com/api/v1';
 const BASE_URL_KEY = 'baseUrl';
 
 /** Error carrying the backend's machine-readable `code` and per-field messages. */
