@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: reminderapp-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/reminderapp}
+    username: ${DB_USERNAME:reminder}
+    password: ${DB_PASSWORD:reminder}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+app:
+  # The wall-clock zone the user actually types reminders in.
+  timezone: ${APP_TIMEZONE:Asia/Kolkata}
+
+  schedule:
+    # Daily-and-throughout-the-day scan. A single 00:05 cron would fire a 09:00
+    # reminder at 00:05, so the scan runs on a fixed delay instead.
+    scan-interval-ms: ${SCAN_INTERVAL_MS:60000}
+    initial-delay-ms: ${SCAN_INITIAL_DELAY_MS:10000}
+    cleanup-cron: ${CLEANUP_CRON:0 30 3 * * *}
+    catch-up-enabled: ${CATCH_UP_ENABLED:true}
+    catch-up-window: ${CATCH_UP_WINDOW:24h}
+    # Archive SENT reminders older than this many days.
+    sent-retention-days: ${SENT_RETENTION_DAYS:31}
+
+  whatsapp:
+    enabled: ${WHATSAPP_ENABLED:true}
+    base-url: ${WHATSAPP_BASE_URL:http://whatsapp-sidecar:3000}
+    poll-interval-ms: ${WHATSAPP_POLL_INTERVAL_MS:5000}
+    connect-timeout-ms: ${WHATSAPP_CONNECT_TIMEOUT_MS:2000}
+
+  cors:
+    allowed-origins: ${CORS_ORIGINS:chrome-extension://*}
+
+logging:
+  level:
+    root: INFO
+    com.reminderapp: INFO
+    org.hibernate.SQL: WARN

@@ -1,0 +1,63 @@
+name: reminderapp
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: reminderapp-db
+    environment:
+      POSTGRES_DB: reminderapp
+      POSTGRES_USER: reminder
+      POSTGRES_PASSWORD: reminder
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reminder -d reminderapp"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build:
+      context: ./backend
+    container_name: reminderapp-backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/reminderapp
+      DB_USERNAME: reminder
+      DB_PASSWORD: reminder
+      # The wall clock reminders are authored in. The container itself runs UTC;
+      # ReminderTriggerPolicy converts, so this is about intent, not correctness.
+      APP_TIMEZONE: Asia/Kolkata
+      TZ: Asia/Kolkata
+      WHATSAPP_ENABLED: "true"
+      WHATSAPP_BASE_URL: http://whatsapp-sidecar:3000
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      whatsapp-sidecar:
+        condition: service_started
+    restart: unless-stopped
+
+  whatsapp-sidecar:
+    build:
+      context: ./whatsapp-sidecar
+    container_name: reminderapp-whatsapp
+    environment:
+      PORT: "3000"
+      AUTH_DIR: /app/auth_info
+    volumes:
+      - wa-session:/app/auth_info
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  pgdata:
+  wa-session:
