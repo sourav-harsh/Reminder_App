@@ -19,6 +19,9 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+    baseline-on-migrate: true      # add this
+    baseline-version: 0
+    baseline-description: "initial schema"
 
   jackson:
     serialization:
@@ -47,7 +50,7 @@ app:
 
   whatsapp:
     enabled: ${WHATSAPP_ENABLED:true}
-    base-url: ${WHATSAPP_BASE_URL:http://whatsapp-sidecar:3000}
+    base-url: ${WHATSAPP_BASE_URL:https://reminder-app-whatsapp-server.onrender.com}
     poll-interval-ms: ${WHATSAPP_POLL_INTERVAL_MS:5000}
     connect-timeout-ms: ${WHATSAPP_CONNECT_TIMEOUT_MS:2000}
 
