@@ -2,6 +2,8 @@
 node_modules/
 frontend/node_modules/
 
+.expo/
+
 # build output
 frontend/dist/
 backend/target/

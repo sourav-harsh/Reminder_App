@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "ReminderApp",
+    "slug": "reminderapp-mobile",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.reminderapp.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow ReminderApp to scan WhatsApp QR codes",
+        "NSMicrophoneUsageDescription": "Not used"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#f8fafc"
+      },
+      "package": "com.reminderapp.mobile",
+      "permissions": ["CAMERA"]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow ReminderApp to scan WhatsApp QR codes",
+          "microphonePermission": "Allow ReminderApp to access microphone",
+          "recordAudioAndroid": true,
+          "barcodeScannerEnabled": true
+        }
+      ],
+      "expo-notifications"
+    ],
+    "scheme": "reminderapp",
+    "extra": {
+      "router": {
+        "origin": false
+      }
+    }
+  }
+}
