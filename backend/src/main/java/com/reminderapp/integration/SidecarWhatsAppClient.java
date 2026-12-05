@@ -48,7 +48,7 @@ public class SidecarWhatsAppClient implements WhatsAppClient {
                     .retrieve()
                     .body(WhatsAppStatus.class);
                 if(status == null ) return WhatsAppStatus.disconnected();
-                if(status.connection() != "connection"){
+                if(status.connection() != "open"){
                     if(status.qrAvailable()){
                         WhatsAppQr qr = restClient.get().uri("/qr").retrieve().body(WhatsAppQr.class);
                         status.withQr(qr.qr());
