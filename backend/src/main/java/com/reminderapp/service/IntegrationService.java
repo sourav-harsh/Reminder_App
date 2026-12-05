@@ -233,6 +233,7 @@ public class IntegrationService {
     }
 
     private IntegrationResponse toResponse(Integration integration) {
+        if(integration == null) return  new IntegrationResponse();
         return new IntegrationResponse(
                 integration.getType(),
                 integration.getStatus().name(),
