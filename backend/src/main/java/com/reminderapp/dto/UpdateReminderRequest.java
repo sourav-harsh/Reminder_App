@@ -1,6 +1,8 @@
 package com.reminderapp.dto;
 
 import com.reminderapp.entity.Channel;
+
+import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -23,7 +25,7 @@ public record UpdateReminderRequest(
         Map<String, Object> metadata,
 
         @NotNull(message = "Reminder date is required.")
-        @PastOrPresent(message = "Reminder date cannot be in the past.")
+        @FutureOrPresent (message = "Reminder date cannot be in the past.")
         LocalDate reminderDate,
 
         @NotNull(message = "Reminder time is required.")

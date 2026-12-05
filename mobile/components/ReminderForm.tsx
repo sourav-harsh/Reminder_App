@@ -115,7 +115,11 @@ export function ReminderForm({ reminder, integrations, onClose, onSaved, onGoToI
     // v9+: { type: 'set' | 'dismissed', newDate: Date }
     // v8: { nativeEvent: { newDate: Date }, type: 'set' | 'dismissed' }
     const eventType = event.type;
-    const newDate = event.newDate ?? event.nativeEvent?.newDate;
+    const newDate = event.newDate ?? new Date(event.nativeEvent?.timestamp);
+    
+    console.log("Event", event, type);
+    console.log("New Date", newDate);
+    
     
     if (eventType === 'dismissed') {
       if (type === 'date') setShowDatePicker(false);
@@ -332,7 +336,7 @@ export function ReminderForm({ reminder, integrations, onClose, onSaved, onGoToI
                 mode="date"
                 minimumDate={new Date()}
                 is24Hour={true}
-                onChange={(event) => handleDateChange(event, 'date')}
+                onValueChange={(event) => handleDateChange(event, 'date')}
                 display="default"
               />
             </View>
