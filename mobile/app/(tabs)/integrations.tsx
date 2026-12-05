@@ -11,7 +11,7 @@ import {
 } from '@/hooks/useIntegrations';
 import { StatusPill } from '@/components/StatusPill';
 import { QrScanner } from '@/components/QrScanner';
-import clsx from 'clsx';
+import { useTheme } from '@/hooks/useTheme';
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f8fafc' },
@@ -21,11 +21,11 @@ const styles = StyleSheet.create({
   section: { marginHorizontal: 16, marginBottom: 20 },
   sectionHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
   sectionTitle: { fontSize: 12, fontWeight: '600', color: '#0f172a' },
-  card: { borderRadius: 16, padding: 16, backgroundColor: '#ffffff', borderWidth: 1, borderColor: '#e2e8f0' },
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  linkedInfo: { flex: 1, marginTop: 8 },
+  card: { borderRadius: 16, padding: 16, borderWidth: 1 },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap:5 },
+  linkedInfo: { flex: 1, marginTop: 0 },
   linkedLabel: { fontSize: 11, color: '#64748b' },
-  linkedValue: { fontSize: 12, fontWeight: '500', color: '#0f172a' },
+  linkedValue: { fontSize: 12, fontWeight: '500' },
   buttonRow: { flexDirection: 'row', gap: 8, marginTop: 12 },
   primaryBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, borderRadius: 12, backgroundColor: '#4f46e5' },
   primaryBtnText: { fontSize: 12, fontWeight: '600', color: '#ffffff' },
@@ -56,7 +56,9 @@ const ChannelIcon = ({ name, color }: { name: 'whatsapp' | 'discord'; color: str
 export default function IntegrationsScreen() {
   const { data, isLoading, isError, refetch } = useIntegrations();
   const { data: meta } = useMeta();
-
+  const {data: intigration} = useIntegrations();
+  const { resolved } = useTheme();
+  const isDark = resolved === 'dark';
   const refreshQr = useRefreshWhatsappQr();
   const disconnectWhatsapp = useDisconnectWhatsapp();
   const saveDiscord = useSaveDiscord();
@@ -68,7 +70,7 @@ export default function IntegrationsScreen() {
   const [notice, setNotice] = React.useState<{ tone: 'success' | 'error'; text: string } | null>(null);
 
   const whatsapp = data?.whatsapp;
-  const discord = data?.discord;
+  const discord = intigration?.discord;
 
   const run = async (action: () => Promise<unknown>, success: string) => {
     setNotice(null);
@@ -108,23 +110,23 @@ export default function IntegrationsScreen() {
 
   return (
     <ScrollView
-      style={styles.container}
+      style={[styles.container, { backgroundColor: isDark ? '#0f172a' : '#f8fafc' }]}
       refreshControl={
         <RefreshControl refreshing={isLoading} onRefresh={async () => { await refetch(); }} colors={['#4f46e5']} />
       }
     >
       <View style={styles.header}>
-        <Text style={styles.title}>Integrations</Text>
-        <Text style={styles.subtitle}>
+        <Text style={[styles.title, { color: isDark ? '#f1f5f9' : '#0f172a' }]}>Integrations</Text>
+        <Text style={[styles.subtitle, { color: isDark ? '#f1f5f9' : '#0f172a' }]}>
           Link at least one channel before saving a reminder.
         </Text>
       </View>
 
       {/* Notice */}
       {notice && (
-        <View style={clsx(styles.notice, notice.tone === 'success' ? styles.noticeSuccess : styles.noticeError)}>
+        <View style={[styles.notice, notice.tone === 'success' ? styles.noticeSuccess : styles.noticeError]}>
           <AlertTriangle size={16} color={notice.tone === 'success' ? '#10b981' : '#ef4444'} />
-          <Text style={clsx(styles.noticeText, { color: notice.tone === 'success' ? '#065f46' : '#991b1b' }) }>
+          <Text style={[styles.noticeText, { color: notice.tone === 'success' ? '#065f46' : '#991b1b' }]}>
             {notice.text}
           </Text>
         </View>
@@ -134,20 +136,20 @@ export default function IntegrationsScreen() {
       <View style={styles.section}>
         <View style={styles.sectionHeader}>
           <ChannelIcon name="whatsapp" color="#25d366" />
-          <Text style={styles.sectionTitle}>WhatsApp</Text>
-          <StatusPill status={whatsapp?.status ?? 'DISCONNECTED'} />
+          <Text style={[styles.sectionTitle,{ color: isDark ? '#f1f5f9' : '#0f172a' }]}>WhatsApp</Text>
+          <StatusPill status={intigration?.whatsapp.status ??'DISCONNECTED'} />
         </View>
 
-        <View style={styles.card}>
-          {whatsapp?.status === 'CONNECTED' ? (
+        <View style={[styles.card,{backgroundColor: isDark? '#1e293b': '#ffff',borderColor: isDark ? '#334155': '#e2e8f0'}]}>
+          {intigration?.whatsapp.status == "CONNECTED" ? (
             <>
               <View style={styles.row}>
                 <View style={styles.linkedAvatar}>
                   <MessageCircle size={20} color="#4f46e5" />
                 </View>
                 <View style={styles.linkedInfo}>
-                  <Text style={styles.linkedLabel}>Connected</Text>
-                  <Text style={styles.linkedValue}>{whatsapp.phone ?? 'Unknown'}</Text>
+                  <Text style={[styles.linkedLabel,{ color: isDark ? '#f1f5f9' : '#0f172a' }]}>Connected</Text>
+                  <Text style={[styles.linkedValue, {color: isDark ? '#fff': '#0f172a'}]}>{intigration?.whatsapp?.config?.phoneNumber ?? 'Unknown'}</Text>
                 </View>
               </View>
               <View style={styles.buttonRow}>
@@ -157,7 +159,7 @@ export default function IntegrationsScreen() {
                   disabled={refreshQr.isPending}
                 >
                   <RefreshCw size={16} color={refreshQr.isPending ? '#94a3b8' : '#64748b'} />
-                  <Text style={clsx(styles.ghostBtnText, { color: refreshQr.isPending ? '#94a3b8' : '#64748b' })}>
+                  <Text style={[styles.ghostBtnText, { color: refreshQr.isPending ? '#94a3b8' : '#64748b' }]}>
                     {refreshQr.isPending ? 'Refreshing...' : 'Refresh QR'}
                   </Text>
                 </TouchableOpacity>
@@ -167,7 +169,7 @@ export default function IntegrationsScreen() {
                   disabled={disconnectWhatsapp.isPending}
                 >
                   <Unlink size={16} color={disconnectWhatsapp.isPending ? '#fca5a5' : '#ef4444'} />
-                  <Text style={clsx(styles.dangerBtnText, { color: disconnectWhatsapp.isPending ? '#fca5a5' : '#ef4444' })}>
+                  <Text style={[styles.dangerBtnText, { color: disconnectWhatsapp.isPending ? '#fca5a5' : '#ef4444' }]}>
                     Disconnect
                   </Text>
                 </TouchableOpacity>
@@ -175,10 +177,10 @@ export default function IntegrationsScreen() {
             </>
           ) : (
             <>
-              {whatsapp?.qr_code && (
+              {intigration?.whatsapp?.qrCode && (
                 <View style={styles.qrContainer}>
-                  <QrScanner qrData={whatsapp.qr_code} size={200} />
-                  <Text style={styles.qrText}>
+                  <QrScanner qrData={intigration?.whatsapp?.qrCode} size={200} />
+                  <Text style={[styles.qrText, { color: isDark ? '#f1f5f9' : '#0f172a' }]}>
                     Open WhatsApp → Settings → Linked Devices → Link a Device
                   </Text>
                 </View>
@@ -190,14 +192,14 @@ export default function IntegrationsScreen() {
                   disabled={refreshQr.isPending}
                 >
                   <RefreshCw size={16} color={refreshQr.isPending ? '#a5b4fc' : '#fff'} />
-                  <Text style={clsx(styles.primaryBtnText, { color: refreshQr.isPending ? '#a5b4fc' : '#fff' })}>
+                  <Text style={[styles.primaryBtnText, { color: refreshQr.isPending ? '#fff':  '#a5b4fc' }]}>
                     {refreshQr.isPending ? 'Generating...' : 'Generate QR Code'}
                   </Text>
                 </TouchableOpacity>
               </View>
-              {whatsapp?.qr_expires_at && (
+              {whatsapp?.qrExpiresAt && (
                 <Text style={{ ...styles.qrText, marginTop: 4, color: '#94a3b8' }}>
-                  QR expires: {new Date(whatsapp.qr_expires_at).toLocaleTimeString()}
+                  QR expires: {new Date(whatsapp.qrExpiresAt).toLocaleTimeString()}
                 </Text>
               )}
             </>
@@ -209,11 +211,11 @@ export default function IntegrationsScreen() {
       <View style={styles.section}>
         <View style={styles.sectionHeader}>
           <ChannelIcon name="discord" color="#5865f2" />
-          <Text style={styles.sectionTitle}>Discord</Text>
+          <Text style={[styles.sectionTitle, { color: isDark ? '#f1f5f9' : '#0f172a' }]}>Discord</Text>
           <StatusPill status={discord?.status ?? 'DISCONNECTED'} />
         </View>
 
-        <View style={styles.card}>
+        <View style={[styles.card,{backgroundColor: isDark? '#1e293b': '#ffff',borderColor: isDark ? '#334155': '#e2e8f0'}]}>
           {discord?.status === 'CONNECTED' ? (
             <>
               <View style={styles.row}>
@@ -222,7 +224,7 @@ export default function IntegrationsScreen() {
                 </View>
                 <View style={styles.linkedInfo}>
                   <Text style={styles.linkedLabel}>Connected</Text>
-                  <Text style={styles.linkedValue}>{discord.channel_label ?? 'Discord Channel'}</Text>
+                  <Text style={[styles.linkedValue, {color: isDark ? '#fff': '#0f172a'}]}>{discord.config.channelLabel ?? 'Discord Channel'}</Text>
                 </View>
               </View>
               <View style={styles.buttonRow}>
@@ -232,7 +234,7 @@ export default function IntegrationsScreen() {
                   disabled={testDiscord.isPending}
                 >
                   <ExternalLink size={16} color={testDiscord.isPending ? '#94a3b8' : '#64748b'} />
-                  <Text style={clsx(styles.ghostBtnText, { color: testDiscord.isPending ? '#94a3b8' : '#64748b' })}>
+                  <Text style={[styles.ghostBtnText, { color: testDiscord.isPending ? '#94a3b8' : '#64748b' }]}>
                     {testDiscord.isPending ? 'Testing...' : 'Test Message'}
                   </Text>
                 </TouchableOpacity>
@@ -242,7 +244,7 @@ export default function IntegrationsScreen() {
                   disabled={disconnectDiscord.isPending}
                 >
                   <Unlink size={16} color={disconnectDiscord.isPending ? '#fca5a5' : '#ef4444'} />
-                  <Text style={clsx(styles.dangerBtnText, { color: disconnectDiscord.isPending ? '#fca5a5' : '#ef4444' })}>
+                  <Text style={[styles.dangerBtnText, { color: disconnectDiscord.isPending ? '#fca5a5' : '#ef4444' }]}>
                     Disconnect
                   </Text>
                 </TouchableOpacity>
@@ -275,12 +277,12 @@ export default function IntegrationsScreen() {
                   disabled={saveDiscord.isPending}
                 >
                   <Link2 size={16} color={saveDiscord.isPending ? '#a5b4fc' : '#fff'} />
-                  <Text style={clsx(styles.primaryBtnText, { color: saveDiscord.isPending ? '#a5b4fc' : '#fff' })}>
+                  <Text style={[styles.primaryBtnText, { color: saveDiscord.isPending ? '#a5b4fc' : '#fff' }]}>
                     {saveDiscord.isPending ? 'Linking...' : 'Link Discord'}
                   </Text>
                 </TouchableOpacity>
               </View>
-              <Text style={{ ...styles.qrText, marginTop: 8, color: '#94a3b8' }}>
+              <Text style={{ ...styles.qrText, marginTop: 8, color: isDark ? '#f1f5f9' :'#94a3b8' }}>
                 Get webhook: Server Settings → Integrations → Webhooks → New Webhook
               </Text>
             </>
@@ -290,7 +292,7 @@ export default function IntegrationsScreen() {
 
       <View style={styles.footer}>
         <Text style={styles.footerText}>
-          Server: {meta?.server_zone ?? '—'} • Reminders in: {meta?.business_zone ?? '—'}
+          Server: {meta?.serverZone ?? '—'} • Reminders in: {meta?.businessZone ?? '—'}
         </Text>
       </View>
     </ScrollView>

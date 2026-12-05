@@ -1,6 +1,6 @@
 
 import { Stack } from 'expo-router';
-import { ThemeProvider } from '@/hooks/useTheme';
+import { ThemeProvider, useTheme } from '@/hooks/useTheme';
 import {
   QueryClient,
   QueryClientProvider,
@@ -16,16 +16,21 @@ const queryClient = new QueryClient({
   },
 });
 
-export default function RootLayout() {
+function RootNavigator() {
+  const { resolved } = useTheme();
+const isDark = resolved === 'dark';
+
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider>
-        <Stack screenOptions={{ headerShown: false }}>
+    
+        <Stack screenOptions={{ headerShown: false,  animation: 'slide_from_right',gestureEnabled: true, contentStyle: {
+          backgroundColor: isDark ? '#0f172a' : '#f8fafc',
+        }, }}>
           <Stack.Screen name="(tabs)" />
 
           <Stack.Screen
             name="reminder/new"
-            options={{ presentation: 'modal' }}
+            options={{ presentation: 'transparentModal' }}
           />
 
           <Stack.Screen
@@ -33,6 +38,17 @@ export default function RootLayout() {
             options={{ presentation: 'modal' }}
           />
         </Stack>
+    
+    </QueryClientProvider>
+  );
+}
+
+// 2. Keep the providers in RootLayout
+export default function RootLayout() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <RootNavigator />
       </ThemeProvider>
     </QueryClientProvider>
   );

@@ -182,6 +182,10 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     paddingBottom: 8,
   },
+  sectionName:{
+    fontSize: 20,
+    fontWeight: '800',
+  },
   title: {
     fontSize: 13,
     fontWeight: '600',

@@ -307,7 +307,7 @@ export function ReminderForm({ reminder, integrations, onClose, onSaved, onGoToI
           disabled={pending}
           activeOpacity={0.8}
         >
-          <Text style={clsx(styles.cancelBtnText, { color: isDark ? '#94a3b8' : '#64748b' })}>Cancel</Text>
+          <Text style={[styles.cancelBtnText, { color: isDark ? '#94a3b8' : '#64748b' }]}>Cancel</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.saveBtn}

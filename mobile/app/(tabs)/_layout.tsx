@@ -2,6 +2,7 @@ import { Tabs } from 'expo-router';
 import { Bell, Plug, Sun, Moon } from 'lucide-react-native';
 import { useTheme } from '@/hooks/useTheme';
 import { TouchableOpacity } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
 
 function ThemeToggleButton({ onPress, isDark }: { onPress: () => void; isDark: boolean }) {
   return (
@@ -20,6 +21,8 @@ export default function TabLayout() {
   const isDark = resolved === 'dark';
 
   return (
+    <>
+    <StatusBar style={isDark ? 'light' : 'dark'} />
     <Tabs
       screenOptions={({ route }) => ({
         tabBarActiveTintColor: isDark ? '#818cf8' : '#4f46e5',
@@ -31,7 +34,13 @@ export default function TabLayout() {
           paddingBottom: 8,
         },
         tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
-        headerRight: route.name !== 'integrations' ? () => <ThemeToggleButton onPress={toggle} isDark={isDark} /> : undefined,
+        headerRight: () => <ThemeToggleButton onPress={toggle} isDark={isDark} />,
+        headerStyle: {
+          backgroundColor: isDark ? '#0f172a' : '#ffffff',
+          borderBottomWidth: 1,
+          borderBottomColor: isDark ? '#1e293b' : '#e2e8f0',
+        },
+        headerTintColor: isDark ? '#f8fafc' : '#0f172a',
       })}
     >
       <Tabs.Screen
@@ -46,12 +55,13 @@ export default function TabLayout() {
       <Tabs.Screen
         name="integrations"
         options={{
-          title: 'Integrations',
+          title:'Integrations',
           tabBarIcon: ({ focused, color }) => (
             <Plug size={24} color={color} fill={focused ? color : 'transparent'} strokeWidth={2} />
           ),
         }}
       />
     </Tabs>
+    </>
   );
 }
