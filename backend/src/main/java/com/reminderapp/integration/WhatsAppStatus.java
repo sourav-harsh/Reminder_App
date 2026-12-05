@@ -16,4 +16,15 @@ public record WhatsAppStatus(
     public boolean isConnected() {
         return "open".equalsIgnoreCase(connection);
     }
+
+    public WhatsAppStatus withQr(String qr) {
+    return new WhatsAppStatus(
+            connection,
+            qrAvailable,
+            qr,
+            phoneNumber,
+            lastError,
+            restartRequired
+    );
+}
 }

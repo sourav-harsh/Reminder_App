@@ -188,6 +188,8 @@ public class IntegrationService {
         } else if (integration.getStatus() != IntegrationStatus.QR_PENDING) {
             integration.setStatus(IntegrationStatus.DISCONNECTED);
         }
+
+    
         repository.save(integration);
     }
 

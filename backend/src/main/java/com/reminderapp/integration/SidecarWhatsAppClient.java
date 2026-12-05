@@ -47,7 +47,17 @@ public class SidecarWhatsAppClient implements WhatsAppClient {
                     .uri("/status")
                     .retrieve()
                     .body(WhatsAppStatus.class);
-            return status == null ? WhatsAppStatus.disconnected() : status;
+                if(status == null ) return WhatsAppStatus.disconnected();
+                if(status.connection() != "connection"){
+                    if(status.qrAvailable()){
+                        WhatsAppQr qr = restClient.get().uri("/qr").retrieve().body(WhatsAppQr.class);
+                        status.withQr(qr.qr());
+                    }else{
+                        String qr = refreshQr();
+                        status.withQr(qr);
+                    }
+                }
+            return status;
         } catch (RestClientException ex) {
             log.debug("Sidecar status unavailable: {}", ex.getMessage());
             return new WhatsAppStatus("close", false, null, null, "sidecar unreachable", false);
