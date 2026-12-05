@@ -66,7 +66,7 @@ public class IntegrationService {
         Integration whatsapp = checkSlot(IntegrationType.WHATSAPP);
         Integration discord = checkSlot(IntegrationType.DISCORD);
         boolean anyLinked = isLinked(whatsapp) || isLinked(discord);
-        return new IntegrationsResponse(toResponse(whatsapp), toResponse(discord), anyLinked);
+        return new IntegrationsResponse(whatsapp != null?toResponse(whatsapp): null, toResponse(discord), anyLinked);
     }
 
     @Transactional(readOnly = true)
@@ -233,7 +233,6 @@ public class IntegrationService {
     }
 
     private IntegrationResponse toResponse(Integration integration) {
-        if(integration == null) return  new IntegrationResponse();
         return new IntegrationResponse(
                 integration.getType(),
                 integration.getStatus().name(),
