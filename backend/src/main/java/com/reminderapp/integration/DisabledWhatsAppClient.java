@@ -38,4 +38,10 @@ public class DisabledWhatsAppClient implements WhatsAppClient {
     public void disconnect() {
         // no-op
     }
+
+    @Override 
+    public WhatsAppQr getQrCode(){
+         throw new ExternalServiceException(
+                "WHATSAPP_DISABLED", "WhatsApp is disabled on this server.");
+    }
 }
