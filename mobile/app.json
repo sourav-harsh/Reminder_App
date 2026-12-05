@@ -16,12 +16,18 @@
       "infoPlist": {
         "NSCameraUsageDescription": "Allow ReminderApp to scan WhatsApp QR codes",
         "NSMicrophoneUsageDescription": "Not used"
+      },
+      "icon": {
+        "light": "./assets/icon.png",
+        "dark": "./assets/icon-dark.png",
+        "tinted": "./assets/adaptive-icon-monochrome.png"
       }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#f8fafc"
+        "backgroundImage": "./assets/adaptive-icon-background.png",
+        "monochromeImage": "./assets/adaptive-icon-monochrome.png"
       },
       "package": "com.reminderapp.mobile",
       "permissions": ["CAMERA"]

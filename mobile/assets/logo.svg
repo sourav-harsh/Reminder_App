@@ -1,0 +1,27 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle - brand indigo -->
+  <circle cx="256" cy="256" r="256" fill="#4F46E5"/>
+  
+  <!-- Bell shape - white, centered in safe zone (66% = 338px diameter) -->
+  <!-- Bell body -->
+  <path d="M256 110
+           C256 110, 180 110, 180 170
+           L180 290
+           C180 330, 210 360, 256 360
+           C302 360, 332 330, 332 290
+           L332 170
+           C332 110, 256 110, 256 110 Z"
+        fill="white"/>
+  
+  <!-- Bell clapper (also serves as subtle clock hand reference) -->
+  <circle cx="256" cy="300" r="18" fill="#4F46E5"/>
+  
+  <!-- Bell top curve accent -->
+  <path d="M200 170
+           C200 150, 230 140, 256 140
+           C282 140, 312 150, 312 170"
+        stroke="#4F46E5"
+        stroke-width="8"
+        stroke-linecap="round"
+        fill="none"/>
+</svg>
