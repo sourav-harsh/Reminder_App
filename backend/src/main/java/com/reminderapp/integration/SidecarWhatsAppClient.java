@@ -64,6 +64,20 @@ public class SidecarWhatsAppClient implements WhatsAppClient {
         }
     }
 
+    @Override 
+    public WhatsAppQr getQrCode(){
+     try {
+            return restClient
+                    .get()
+                    .uri("/qr")
+                    .retrieve()
+                    .body(WhatsAppQr.class);
+        } catch (RestClientException ex) {
+            throw new ExternalServiceException(
+                    "WHATSAPP_SEND_FAILED", "WhatsApp send failed: " + ex.getMessage(), ex);
+        }
+    }
+
     @Override
     public String refreshQr() {
         try {

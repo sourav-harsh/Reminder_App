@@ -7,6 +7,8 @@ public interface WhatsAppClient {
 
     WhatsAppStatus status();
 
+    WhatsAppQr getQrCode();
+
     /** Rebuilds the socket and returns the raw QR string for the extension to render. */
     String refreshQr();
 

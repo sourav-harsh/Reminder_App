@@ -10,6 +10,7 @@ import com.reminderapp.error.BadRequestException;
 import com.reminderapp.error.NotFoundException;
 import com.reminderapp.integration.DiscordService;
 import com.reminderapp.integration.WhatsAppClient;
+import com.reminderapp.integration.WhatsAppQr;
 import com.reminderapp.integration.WhatsAppStatus;
 import com.reminderapp.repository.IntegrationRepository;
 import jakarta.annotation.PostConstruct;
@@ -176,6 +177,10 @@ public class IntegrationService {
                 integration.setStatus(IntegrationStatus.QR_PENDING);
                 integration.setQrCode(status.qr());
                 integration.setQrExpiresAt(now.plusSeconds(QR_TTL_SECONDS));
+            } else if(integration.getStatus() == IntegrationStatus.QR_PENDING && integration.getQrCode() == null){
+                WhatsAppQr qrCode = whatsAppClient.getQrCode();
+                integration.setQrCode(qrCode.qr());
+                integration.setQrExpiresAt(now.plusMillis(qrCode.expiresInMs()));
             }
         } else if (integration.getStatus() == IntegrationStatus.CONNECTED
                 && status.lastError() != null) {
