@@ -63,8 +63,8 @@ public class IntegrationService {
 
     @Transactional(readOnly = true)
     public IntegrationsResponse snapshot() {
-        Integration whatsapp = requireSlot(IntegrationType.WHATSAPP);
-        Integration discord = requireSlot(IntegrationType.DISCORD);
+        Integration whatsapp = checkSlot(IntegrationType.WHATSAPP);
+        Integration discord = checkSlot(IntegrationType.DISCORD);
         boolean anyLinked = isLinked(whatsapp) || isLinked(discord);
         return new IntegrationsResponse(toResponse(whatsapp), toResponse(discord), anyLinked);
     }
@@ -221,7 +221,12 @@ public class IntegrationService {
                         "INTEGRATION_NOT_FOUND", "No integration slot for " + type + "."));
     }
 
+    private Integration checkSlot(IntegrationType type) {
+        return repository.findByType(type).orElse(null);
+    }
+
     private boolean isLinked(Integration integration) {
+        if(integration == null) return false;
         return integration.getStatus() == IntegrationStatus.CONNECTED;
     }
 
